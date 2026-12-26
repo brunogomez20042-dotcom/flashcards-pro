@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcards Pro — Repetición Espaciada</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="goHome" title="Volver al inicio">
+      <span class="logo">⚡</span>
+      <h1>Flashcards Pro</h1>
+    </div>
+    <div class="topbar-actions">
+      <span class="streak-badge" id="streakBadge" title="Racha de estudio">🔥 0 días</span>
+      <button class="btn-icon" id="exportBtn" title="Exportar mazos (JSON)">⬇️</button>
+      <label class="btn-icon" title="Importar mazos (JSON)">
+        ⬆️ <input type="file" id="importInput" accept=".json" hidden />
+      </label>
+      <button class="btn-icon" id="themeToggle" title="Cambiar tema">☀️</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Vista: Lista de Mazos -->
+    <section id="homeView" class="view active">
+      <div class="section-header">
+        <div>
+          <h2>Tus mazos</h2>
+          <p class="subtitle">Organiza tus materias y repasa solo lo que toca hoy.</p>
+        </div>
+        <button class="btn btn-primary" id="newDeckBtn">+ Nuevo mazo</button>
+      </div>
+      <div id="deckGrid" class="deck-grid"></div>
+    </section>
+
+    <!-- Vista: Estudio -->
+    <section id="studyView" class="view">
+      <div class="study-header">
+        <button class="btn btn-ghost" id="backFromStudyBtn">← Volver</button>
+        <div class="study-meta">
+          <h2 id="studyDeckTitle">Mazo</h2>
+          <span id="studyProgress">0 / 0</span>
+        </div>
+        <button class="btn btn-ghost" id="manageCardsBtn">+ Tarjetas</button>
+      </div>
+
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div id="cardStage" class="card-stage">
+        <div class="flashcard" id="flashcard" tabindex="0">
+          <div class="card-face card-front">
+            <span class="card-label">PREGUNTA</span>
+            <p id="cardFrontText"></p>
+            <span class="card-hint">Clic o barra espaciadora para girar</span>
+          </div>
+          <div class="card-face card-back">
+            <span class="card-label">RESPUESTA</span>
+            <p id="cardBackText"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="studyControls" class="study-controls hidden">
+        <p class="rate-prompt">¿Qué tan fácil te resultó recordarlo?</p>
+        <div class="rate-buttons">
+          <button class="btn rate-btn rate-hard" data-quality="1">
+            <strong>Difícil</strong>
+            <small>Tecla 1 · Pronto</small>
+          </button>
+          <button class="btn rate-btn rate-good" data-quality="3">
+            <strong>Bien</strong>
+            <small>Tecla 2 · Normal</small>
+          </button>
+          <button class="btn rate-btn rate-easy" data-quality="5">
+            <strong>Fácil</strong>
+            <small>Tecla 3 · Más días</small>
+          </button>
+        </div>
+      </div>
+
+      <div id="emptyStudy" class="empty-state hidden">
+        <h3>🎉 ¡Todo repasado por hoy!</h3>
+        <p>No tienes tarjetas pendientes en este mazo. Vuelve más tarde o agrega nuevas.</p>
+        <button class="btn btn-primary" id="addCardFromEmptyBtn">Agregar tarjeta</button>
+      </div>
+    </section>
+
+    <!-- Vista: Gestión de Tarjetas -->
+    <section id="manageView" class="view">
+      <div class="study-header">
+        <button class="btn btn-ghost" id="backFromManageBtn">← Volver</button>
+        <h2 id="manageDeckTitle">Gestionar tarjetas</h2>
+        <span></span>
+      </div>
+
+      <form id="cardForm" class="card-form">
+        <div class="form-group">
+          <label for="frontInput">Pregunta (Anverso)</label>
+          <textarea id="frontInput" rows="2" placeholder="Ej: ¿Qué estructura atraviesa el hiato esofágico?" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="backInput">Respuesta (Reverso)</label>
+          <textarea id="backInput" rows="2" placeholder="Ej: El esófago y los troncos vagales anterior y posterior." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar tarjeta</button>
+      </form>
+
+      <div id="cardList" class="card-list"></div>
+    </section>
+  </main>
+
+  <!-- Modal: Nuevo Mazo -->
+  <div id="deckModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Crear nuevo mazo</h3>
+      <form id="deckForm">
+        <div class="form-group">
+          <label for="deckNameInput">Nombre del mazo</label>
+          <input type="text" id="deckNameInput" placeholder="Ej: Anatomía II" required />
+        </div>
+        <div class="form-group">
+          <label for="deckDescInput">Descripción (opcional)</label>
+          <input type="text" id="deckDescInput" placeholder="Ej: Tórax, abdomen y pelvis" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelDeckBtn">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Crear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
